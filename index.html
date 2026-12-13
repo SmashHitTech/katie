@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relationship Emergency Helpdesk</title>
+<meta name="claude:search" content="A playful joke helpdesk page that walks the visitor through a tongue-in-cheek relationship troubleshooting checklist, one question at a time, before revealing a padlock combination. Pink-gold gradient with a black-outlined card and script headings, like a gag gift tag or novelty support ticket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#161214;--rose:#e9a3ad;--gold:#d9b07a;--card:#fff8f5}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Playfair Display",Georgia,serif;color:var(--ink);
+       background:linear-gradient(135deg,#f3c1c6 0%,#e8b59a 45%,#d9b07a 70%,#f0c7cf 100%);
+       min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:center;padding:clamp(14px,4vw,48px) clamp(12px,4vw,48px)}
+  .card{width:100%;max-width:min(560px,100%);background:var(--card);border:2px solid var(--ink);border-radius:18px;
+        padding:clamp(22px,5vw,40px) clamp(18px,5vw,40px) clamp(18px,4vw,32px);box-shadow:0 10px 30px rgba(60,30,30,.18);position:relative}
+  .card:before{content:"";position:absolute;inset:7px;border:1px solid var(--ink);border-radius:12px;pointer-events:none}
+  .tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin:0 0 4px}
+  h1{font-family:"Dancing Script",cursive;font-weight:700;font-size:clamp(32px,8vw,52px);line-height:1.05;text-align:center;margin:4px 0 14px}
+  h2{font-family:"Dancing Script",cursive;font-weight:700;font-size:clamp(25px,6.5vw,38px);line-height:1.15;text-align:center;margin:10px 0 12px}
+  p{font-size:clamp(16px,2.2vw + 10px,19px);line-height:1.5;text-align:center;margin:0 0 14px}
+  .small{font-size:13px;opacity:.75}
+  .bar{height:6px;border:1px solid var(--ink);border-radius:6px;margin:4px 0 18px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+  .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  button{font-family:inherit;font-size:16px;min-height:48px;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);
+         background:transparent;color:var(--ink);cursor:pointer;min-width:120px}
+  button.solid{background:var(--ink);color:var(--card)}
+  button:active{transform:scale(.97)}
+  .code{display:flex;gap:12px;justify-content:center;margin:12px 0 18px}
+  .code span{width:clamp(56px,17vw,80px);height:clamp(74px,22vw,104px);border:2px solid var(--ink);border-radius:14px;display:flex;align-items:center;justify-content:center;
+             font-size:clamp(40px,12vw,60px);font-weight:500;background:#fff;animation:pop .5s both}
+  .code span:nth-child(2){animation-delay:.25s}.code span:nth-child(3){animation-delay:.5s}
+  @keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+  .hide{display:none}
+  button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  @media(max-height:560px) and (orientation:landscape){body{align-items:flex-start}h1{font-size:30px}}
+  @media(prefers-reduced-motion:reduce){.fade,.code span{animation:none}.bar i{transition:none}}
+  .fade{animation:fade .35s both}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main class="card" id="app"></main>
+<script>
+const Q=[
+ ["Have you tried turning him off and on again?","Classic. Works on routers, works on men. Go on, try it. We'll wait."],
+ ["Have you tried saying sorry first? Even if it was 100% his fault?","Shocking, we know. Try it anyway, then come back."],
+ ["Have you checked you're not just hungry?","Eat a snack. A big one. Then reassess the relationship."],
+ ["Have you tried hiding in the bathroom for 20 minutes?","Go on. Take snacks. Take your phone. We'll wait."],
+ ["Have you tried blaming Mercury retrograde?","It's always Mercury. Blame it, then come back."],
+ ["Have you tried a really long bath with a glass of wine?","Run that bath. The helpdesk is not going anywhere."]
+];
+const D=[50,52,57].map(c=>String.fromCharCode(c));   // the combination
+const app=document.getElementById("app");
+let i=-1;
+function render(h){app.innerHTML='<div class="fade">'+h+'</div>'}
+function bar(){return '<div class="bar"><i style="width:'+Math.round(100*Math.max(i,0)/Q.length)+'%"></i></div>'}
+function start(){
+ render(`<p class="tag">Ticket #2-0-2-6 &middot; Priority: catastrophic</p>
+  <h1>Relationship Emergency Helpdesk</h1>
+  <p>Hi Kate. We're so sorry to hear you've accidentally fucked it up.</p>
+  <p>Before we can release the combination to your emergency single kit, our policy requires you to complete a short troubleshooting checklist.</p>
+  <div class="btns"><button class="solid" onclick="next()">Start troubleshooting</button></div>
+  <p class="small" style="margin-top:16px">Calls may be recorded and read out at the wedding.</p>`)}
+function next(){i++; if(i>=Q.length) return done(); ask()}
+function ask(){
+ render(`<p class="tag">Step ${i+1} of ${Q.length}</p>${bar()}<h2>${Q[i][0]}</h2>
+  <div class="btns"><button class="solid" onclick="next()">Yes, tried it</button><button onclick="nope()">No...</button></div>`)}
+function nope(){
+ render(`<p class="tag">Step ${i+1} of ${Q.length}</p>${bar()}<h2>Helpdesk says:</h2><p>${Q[i][1]}</p>
+  <div class="btns"><button class="solid" onclick="next()">Done it. Still single.</button></div>`)}
+function done(){
+ render(`<p class="tag">Diagnosis complete</p>${bar().replace(/width:\d+%/,'width:100%')}
+  <h1>Officially single... again</h1>
+  <p>We've tried everything. Your emergency combination is:</p>
+  <div class="code">${D.map(d=>'<span>'+d+'</span>').join('')}</div>
+  <p>Hint for next time: it's Lydia's birthday. You'll have to remember things for yourself now you're single again.</p>
+  <p>Your cap has missed you. Welcome back, queen.</p>
+  <p class="small">Ticket closed. Please rate your break-up: &#9733;&#9733;&#9733;&#9733;&#9733;</p>
+  <div class="btns"><button onclick="i=-1;start()">Start again (it's back on)</button></div>`)}
+start();
+</script>
+</body>
+</html>
