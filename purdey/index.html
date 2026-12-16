@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Purdey's Panic Support Desk</title>
+<meta name="claude:search" content="A joke customer support desk for panicking, made for a friend. You pick what you are panicking about, follow silly troubleshooting steps, escalate through support tiers and end with a prescribed glass of champagne. Champagne pink and gold styling with a breathing reboot animation, like a helpdesk ticket flow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7ddd3,#2a0b16);--ink:light-dark(#3a0c1a,#fbe9e1);--card:light-dark(#fff7f2,#3b1222);--gold:light-dark(#b8860b,#f0c75e);--fizz:#e0245e;--soft:light-dark(#7a4a55,#d9b3bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "League Spartan",Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:12px 18px;color:inherit}
+button:focus-visible{outline:3px solid var(--fizz);outline-offset:3px}
+.wrap{max-width:620px;margin:0 auto;padding:20px 18px 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--ink);color:var(--bg);padding:26px 18px 30px;position:relative;overflow:hidden}
+header .in{max-width:620px;margin:0 auto;position:relative;z-index:1}
+.status{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:99px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ffb02e;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+header h1{font-size:clamp(36px,10vw,52px);font-weight:800;margin:16px 0 8px}
+header p{margin:0;font-size:18px;opacity:.85}
+.bubble{position:absolute;border-radius:50%;border:2px solid var(--gold);opacity:.5;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(40px)}to{transform:translateY(-320px);opacity:0}}
+</style>
+<header>
+  <div id="bubbles"></div>
+  <div class="in">
+    <span class="status"><span class="dot"></span>All systems: panicking</span>
+    <h1>Purdey's Panic Support Desk</h1>
+    <p>Thanks for calling. Your panic is important to us.</p>
+  </div>
+</header>
+
+<style>
+.queue{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:-14px;position:relative;z-index:2;box-shadow:0 8px 24px rgba(58,12,26,.12);display:flex;gap:14px;align-items:center}
+.queue b{font-size:34px;color:var(--fizz);line-height:1}
+.queue small{display:block;color:var(--soft);font-size:14px}
+#screen{margin-top:22px}
+.lbl{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 10px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);text-align:left;display:flex;gap:12px;align-items:center;border:2px solid transparent;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--gold);transform:translateX(3px)}
+.opt .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px}
+.ticket{background:var(--card);border-radius:18px;padding:20px;border-top:6px solid var(--gold)}
+.ticket h2{font-size:28px;margin:6px 0 12px}
+.tid{font-size:14px;color:var(--soft);font-weight:600}
+.diag{background:var(--bg);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+ol{padding-left:22px;margin:0 0 18px}li{margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.yes{background:var(--ink);color:var(--bg);flex:1 1 160px}
+.no{background:transparent;border:2px solid var(--ink);flex:1 1 160px}
+.back{background:none;padding:8px 0;min-height:44px;color:var(--soft);text-decoration:underline}
+.breath{width:170px;height:170px;margin:10px auto 18px;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--fizz));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;animation:bre 8s ease-in-out infinite}
+@keyframes bre{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+.glass{display:block;margin:0 auto 10px;width:110px}
+.final{text-align:center}
+.final h2{font-size:clamp(30px,8vw,42px)}
+.stamp{display:inline-block;border:3px solid var(--fizz);color:var(--fizz);font-weight:800;padding:6px 14px;border-radius:8px;transform:rotate(-6deg);margin:6px 0 14px;font-size:20px}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
+</style>
+<main class="wrap">
+  <div class="queue">
+    <b id="pos">47</b>
+    <div>You are caller number <span id="pos2">47</span> in the queue.<small>Estimated wait: until you have a drink in your hand.</small></div>
+  </div>
+  <section id="screen" aria-live="polite"></section>
+  <footer>Purdey Panic Support Desk Ltd. Calls may be recorded for roasting and training purposes.</footer>
+</main>
+
+<script>
+{
+const issues=[
+  {t:"I said something weird three days ago and I've only just realised",
+   d:"Known issue. Your brain has cached a conversation nobody else saved.",
+   s:["Confirm that the other person has said at least 4,000 things since then and remembers none of them.","Check whether you are the main character in their life. (You are not. Sorry. Huge relief though.)","Clear cache. Do not replay the clip in slow motion."]},
+  {t:"I'm late. Or I'm about to be late. Or I might be late at some point",
+   d:"Time zone error. You are running on Purdey Standard Time.",
+   s:["Send a single, breezy 'running 10 mins behind x'. One x. Not three.","Accept that the event will still exist when you arrive.","Stop checking the map every eleven seconds. The bus does not move faster when watched."]},
+  {t:"My boss sent 'got 5 mins for a quick chat?'",
+   d:"Critical alert triggered by four innocent words.",
+   s:["Note that 97% of quick chats are about a spreadsheet.","Do not draft your resignation letter or your acceptance speech. Neither is needed.","Reply 'sure!' and go and get a glass of water."]},
+  {t:"Plans changed and now I'm spiralling",
+   d:"Your itinerary has been updated without your written consent.",
+   s:["Grieve the old plan for 60 seconds. Hold a small private service.","Remember new plans are just old plans you haven't met yet.","Find the bit of the new plan with a bar in it."]},
+  {t:"Too many tabs open (in my head)",
+   d:"Memory usage at 112%. Fans spinning loudly.",
+   s:["Pick ONE tab. Look at it. Just that one.","Write the rest down somewhere that isn't your skull.","Close the tab labelled 'what if everyone secretly...'. It's a pop-up ad."]},
+  {t:"Nothing is wrong and that's suspicious",
+   d:"False alarm. The smoke detector is going off because you made toast.",
+   s:["Run a quick scan: fed? watered? phone charged? Good.","Acknowledge that calm is a feature, not a bug.","Sit in it. Awkwardly, if necessary. It gets easier."]}
+];
+const el=document.getElementById('screen');
+const q=document.getElementById('pos'),q2=document.getElementById('pos2');
+let n=47;const tick=setInterval(()=>{n=Math.max(1,n-Math.ceil(Math.random()*9));q.textContent=n;q2.textContent=n;if(n===1)clearInterval(tick)},900);
+const tid=()=>'PANIC-'+Math.floor(1000+Math.random()*8999);
+const top=()=>el.scrollIntoView({behavior:'smooth',block:'start'});
+
+function menu(){
+  el.innerHTML='<p class="lbl">Please select the nature of your panic:</p><div class="opts">'+
+    issues.map((x,i)=>`<button class="opt" data-i="${i}"><span class="n">${i+1}</span><span>${x.t}</span></button>`).join('')+
+    `<button class="opt" data-i="all"><span class="n">!</span><span>All of the above, simultaneously</span></button></div>`;
+}
+function ticket(i){
+  const x=issues[i];
+  el.innerHTML=`<div class="ticket"><span class="tid">Ticket ${tid()} · Tier 1 support</span><h2>${x.t}</h2>
+  <p class="diag"><b>Diagnosis:</b> ${x.d}</p><p class="lbl">Troubleshooting steps</p><ol>${x.s.map(s=>`<li>${s}</li>`).join('')}</ol>
+  <p><b>Did this resolve your issue?</b></p><div class="row"><button class="yes" data-go="done">Yes, I'm calm</button><button class="no" data-go="t2">No, still panicking</button></div>
+  <button class="back" data-go="menu">Wrong department</button></div>`;top();
+}
+function tier2(){
+  el.innerHTML=`<div class="ticket"><span class="tid">Escalated · Tier 2 IT support</span><h2>Have you tried turning yourself off and on again?</h2>
+  <p>Follow the circle. In while it grows, out while it shrinks. Three rounds. We'll wait.</p>
+  <div class="breath" id="br">in</div>
+  <div class="row"><button class="yes" data-go="done">Rebooted successfully</button><button class="no" data-go="t3">Blue screen of panic</button></div></div>`;
+  const b=document.getElementById('br');let k=0;const iv=setInterval(()=>{if(!document.body.contains(b))return clearInterval(iv);k++;b.textContent=k%2?'out':'in'},4000);top();
+}
+function tier3(){
+  el.innerHTML=`<div class="ticket"><span class="tid">Escalated · Senior Panic Engineer</span><h2>Okay. We're bringing in the specialist equipment.</h2>
+  <p class="diag">After extensive analysis, our engineers have found the root cause: you are not currently holding a glass of champagne.</p>
+  <p>This is a hardware issue. There is only one fix.</p>
+  <div class="row"><button class="yes" data-go="done">Apply the fix</button></div></div>`;top();
+}
+function done(){
+  el.innerHTML=`<div class="ticket final">
+  <svg class="glass" viewBox="0 0 100 160" aria-hidden="true"><path d="M30 8h40l-4 62a16 16 0 0 1-32 0z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 30h36l-2 40a16 16 0 0 1-32 0z" fill="var(--gold)" opacity=".8"/><circle cx="45" cy="55" r="3" fill="#fff"/><circle cx="55" cy="45" r="2.5" fill="#fff"/><circle cx="50" cy="62" r="2" fill="#fff"/><path d="M50 86v54M30 148h40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+  <span class="stamp">TICKET CLOSED</span>
+  <h2>Purdey, calm the fuck down.</h2>
+  <p>Prescription: one (1) glass of champagne, administered immediately and placed on the coaster you just tapped. Repeat as needed.</p>
+  <p class="lbl">How would you rate your support today?</p>
+  <div class="row" id="rate">${['Fizzy','Very fizzy','Pop the cork'].map(r=>`<button class="no" data-r>${r}</button>`).join('')}</div>
+  <button class="back" data-go="menu">Log another panic</button></div>`;top();
+}
+el.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!==undefined){b.dataset.i==='all'?tier3():ticket(+b.dataset.i);return}
+  if(b.hasAttribute('data-r')){document.getElementById('rate').innerHTML='<p>Thank you. Your feedback has been ignored with love.</p>';return}
+  ({menu:()=>{menu();top()},t2:tier2,t3:tier3,done})[b.dataset.go]?.();
+});
+const bb=document.getElementById('bubbles');
+bb.innerHTML=Array.from({length:14},()=>{const s=6+Math.random()*16;return `<span class="bubble" style="width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-20px;animation-duration:${4+Math.random()*6}s;animation-delay:${-Math.random()*8}s"></span>`}).join('');
+menu();
+}
+</script>
+</body>
+</html>
